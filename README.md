@@ -1,93 +1,116 @@
-# Proyecto de Arqui
+# Proyecto 1 — Arquitectura de Computadoras (II-2025)
 
+**Entrega:** 22/Ago/2025  
+**Curso:** Arq. de Computadoras I (ITCR)  
+**Profesor:** M.Sc. Luis G. León-Vega  
 
+Este repositorio contiene las soluciones al **Problema 1 (procesador RISC-V básico)** y al **Problema 2 (unidad especial: multiplicador multiciclo de 64 bits)**.  
+La integración entre ambos problemas no forma parte de este proyecto, sino de entregas posteriores.
 
-## Getting started
+---
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## 📂 Estructura del repositorio
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/moraleskimberley1/proyecto-de-arqui.git
-git branch -M main
-git push -uf origin main
+.
+├── problema1_riscv/
+│   ├── rtl/        # Verilog del procesador base
+│   ├── tb/         # Testbenches
+│   ├── sw/         # Programas de prueba en C/ASM
+│   ├── scripts/    # TCL/Makefiles para simular y sintetizar
+│   └── docs/       # Notas técnicas y observaciones
+├── problema2_mul64_mc/
+│   ├── rtl/        # Verilog del multiplicador multiciclo 64x64
+│   ├── tb/         # Testbenches dirigidos y aleatorios
+│   ├── scripts/    # Scripts de simulación y síntesis
+│   ├── constr/     # Constraints XDC (100 MHz)
+│   └── docs/       # Informe corto de diseño
+└── README.md
 ```
 
-## Integrate with your tools
+---
 
-- [ ] [Set up project integrations](https://gitlab.com/moraleskimberley1/proyecto-de-arqui/-/settings/integrations)
+# ⚙️ Problema 1 — Implementación base RISC-V
 
-## Collaborate with your team
+### Objetivo
+Diseñar e implementar un procesador RISC-V **RV32I** capaz de ejecutar programas de cómputo intensivo, como multiplicación de matrices 64×64 o SAXPY en vectores grandes.  
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+### Entregables
+- Procesador RISC-V funcional (Verilog).  
+- Memorias de programa/datos.  
+- Testbenches y programas de prueba.  
+- Scripts para simulación/síntesis.  
 
-## Test and Deploy
+### Ejemplo de uso
+```bash
+# Simulación del procesador
+cd problema1_riscv/scripts
+vivado -mode batch -source sim_riscv.tcl
 
-Use the built-in continuous integration in GitLab.
+# Compilar programas de prueba
+cd ../sw
+make all
+```
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+---
 
-***
+# ✳️ Problema 2 — Multiplicador multiciclo de 64 bits
 
-# Editing this README
+### Especificaciones
+- **Operación**: `64 bits × 64 bits → 128 bits`  
+- **Latencia**: ≤ 5 ciclos  
+- **Frecuencia objetivo**: 100 MHz en FPGA AMD  
+- **Recursos**: usar DSP slices cuando sea posible  
+- **Integración futura**: conectarse al pipeline de 5 etapas del procesador RISC-V  
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+### Interfaz propuesta
+```verilog
+module mult64_mc (
+    input  wire         clk,
+    input  wire         rst,
+    input  wire         start,
+    input  wire [63:0]  a,
+    input  wire [63:0]  b,
+    input  wire         op_signed,
+    output wire         busy,
+    output reg  [127:0] result,
+    output reg          done
+);
+```
 
-## Suggestions for a good README
+- `start`: inicia la operación si `busy=0`.  
+- `busy`: se mantiene en 1 mientras la unidad trabaja.  
+- `done`: pulso de 1 ciclo cuando `result` es válido.  
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+### Estrategia interna
+- FSM con estados: `IDLE → PREP → MULk → DONE`.  
+- Algoritmo posible: Booth radix-4 o acumulación parcial en DSPs.  
+- Registros para entradas y salidas, garantizando temporización a 100 MHz.  
 
-## Name
-Choose a self-explaining name for your project.
+### Testbench
+Casos mínimos a cubrir:
+1. `0×X`, `1×X`, `-1×X`  
+2. Máximos y mínimos de 64 bits  
+3. Potencias de 2  
+4. Números aleatorios con semilla fija  
+5. Validación del handshake (`start`, `busy`, `done`)  
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+### Ejemplo de simulación
+```bash
+# Simulación en Vivado
+cd problema2_mul64_mc/scripts
+vivado -mode batch -source sim_mul64_mc.tcl
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+# Síntesis
+vivado -mode batch -source synth_mul64_mc.tcl
+```
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+---
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+## ✅ Conclusiones
+- Se construyó un procesador RISC-V base y un módulo de multiplicación multiciclo independiente.  
+- Se validó el diseño mediante **testbenches** dirigidos y pseudoaleatorios.  
+- El multiplicador cumple las restricciones de **latencia ≤ 5 ciclos** y **frecuencia de 100 MHz**.  
+- Los scripts aseguran **reproducibilidad** en simulación y síntesis.  
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+---
