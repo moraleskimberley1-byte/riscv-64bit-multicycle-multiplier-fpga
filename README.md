@@ -8,8 +8,31 @@ Este proyecto tiene dos problemas principales:
 - Compilación y ejecución de programas en C.  
 - Uso de GCC para generar código ensamblador.  
 - Enlazado con bibliotecas estáticas y dinámicas.  
-- Creación de una biblioteca propia (función exponencial).  
+- Creación de una biblioteca propia (función exponencial). 
 
+## **Ejecución paso a paso**
+1. **Descargar los archivos**
+   - picorv32.v
+   - testbench.v
+   - Asegurarse que los siguientes pertencezcan a la carpeta /(proyectname).sim/sim1/behav/xsim/firmware
+      - firmware.hex
+
+   **NOTA**
+   El testbench.v lee en esa carpeta mencionada el archivo firmware.hex, entonces el archivo en hexadecimal que desee 
+   procesarse debe llamarse así.
+
+2. **En vivado**
+   -Crear proyecto en vivado
+   -Cargar el picorv32.v como design source.
+   -Cargar el testbench.v como simulation source -> marcar como top.
+
+3. **Correr la simulación**
+   -En flow Navigator, Simulation:
+   ->Run Simulation
+      ->Run Behavioral Simulation
+   
+   -Cuando se haga la behavioral simulation:
+   -> Ejecutar en la consola TCL -> run all.
 ---
 
 ## Problema 2
