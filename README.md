@@ -61,25 +61,37 @@ For the official repository and documentation, visit
 1. **Descargar los archivos**
    - picorv32.v
    - testbench.v
-   - Asegurarse que los siguientes pertencezcan a la carpeta /"proyectname".sim/sim1/behav/xsim/firmware
+   - Asegurarse que los siguientes pertencezcan a la carpeta /"projectname".sim/sim1/behav/xsim/firmware
       - firmware.hex
 
    **NOTA**
-   El testbench.v lee en esa carpeta mencionada el archivo firmware.hex, entonces el archivo en hexadecimal que desee 
-   procesarse debe llamarse así.
+   > El archivo `testbench.v` lee automáticamente el archivo `firmware.hex` desde la carpeta anterior.  
+   > Por lo tanto, **el archivo hexadecimal que desee simular debe llamarse exactamente `firmware.hex`**.
+---
 
 2. **En vivado**
-   -Crear proyecto en vivado
-   -Cargar el picorv32.v como design source.
-   -Cargar el testbench.v como simulation source -> marcar como top.
+   1. Abrir **Vivado**.  
+   2. Crear un nuevo proyecto y **agregar**:
+      - `picorv32.v` como **Design Source**.  
+      - `testbench.v` como **Simulation Source**.  
+   3. En la vista de fuentes, **marcar el testbench como "Top"** (`Set as Top`).
 
+---
 3. **Correr la simulación**
-   -En flow Navigator, Simulation:
-   ->Run Simulation
-      ->Run Behavioral Simulation
-   
-   -Cuando se haga la behavioral simulation:
-   -> Ejecutar en la consola TCL -> run all.
+   1. En el panel izquierdo (**Flow Navigator → Simulation**):  
+   - Seleccionar **Run Simulation → Run Behavioral Simulation**.  
+
+   2. Una vez cargada la simulación:  
+      - Abrir la **Tcl Console** (parte inferior).  
+      - Ejecutar el comando:
+
+      ```tcl
+      run all
+      ```
+
+   3. Al finalizar, deberá mostrarse en consola: 
+      - ALL TESTS PASSED
+      - TRAP after XXXXXXXX clock cycles
 ---
 
 ## Problema 2
