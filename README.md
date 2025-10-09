@@ -38,13 +38,14 @@ For the official repository and documentation, visit
    - Toolchain RISC-V instalada (por ejemplo: `riscv64-unknown-elf-gcc`)
 
 2. **Ejecutar los comandos**
-   En la ubicación de la carpeta donde se descargaron los archivos
+
+   En la ubicación de la carpeta donde se descargaron los archivos:
 
    ```bash
    # Compilar el código C a ELF
    riscv64-unknown-elf-gcc -Os -march=rv32im -mabi=ilp32 \
-  -nostdlib -nostartfiles -ffreestanding -fno-pic \
-  -Wl,-T,riscv.ld crt0.S matrixMUL.c -o program.elf
+     -nostdlib -nostartfiles -ffreestanding -fno-pic \
+     -Wl,-T,riscv.ld crt0.S matrixMUL.c -o program.elf
 
    # Convertir el archivo ELF a formato binario
    riscv64-unknown-elf-objcopy -O binary program.elf program.bin
@@ -53,7 +54,8 @@ For the official repository and documentation, visit
    hexdump -v -e '1/4 "%08x\n"' program.bin > firmware.hex
 
    # El archivo firmware.hex generado debe colocarse en la ruta que el testbench espera:
-   cd .../"proyectname".sim/sim_1/behav/xsim/firmware/firmware.hex
+   cd .../"projectname".sim/sim_1/behav/xsim/firmware/
+
 
 ## **Ejecución paso a paso**
 1. **Descargar los archivos**
