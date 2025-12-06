@@ -31,12 +31,12 @@ En el Problema 2 se desarrolló la ruta de mejora sobre nuestra unidad especial,
 
 Las mejoras realizadas fueron:
 
-### ✔ síntesis completa en plataforma AMD Kria KV260
-- implementación física en FPGA
-- validación fuera de simulación
-- verificación de timings reales
+### síntesis completa en plataforma AMD Kria KV260
+- implementación el IP integrator Zynq ultra scale + MPSoC
+- validación de synthesis e implementación
+- verificación de timing funcional
 
-### ✔ extracción de métricas de interés:
+### extracción de métricas de interés:
 - **utilización de recursos**
     - LUTs
     - FF
@@ -47,7 +47,7 @@ Las mejoras realizadas fueron:
 - **latencia final del multiplicador**
 - **análisis post-implementation y post-route**
 
-### ✔ comparación con baseline
+### comparación con baseline
 - implementación original
 - implementación integrada
 - análisis previo vs final
@@ -64,15 +64,4 @@ Estas métricas son fundamentales para argumentar la eficiencia del diseño, su 
 | Arquitectura | Multiciclo |
 | Tecnología | RTL (Verilog) |
 
----
 
-## Resultados incluidos en repositorio
-- power estimation report
-- utilization report
-- timing report
-- post-synthesis clock frequency
-- implementación final en **Kria KV260**
-
----
-
-## 📌 Contenido del repositorio
