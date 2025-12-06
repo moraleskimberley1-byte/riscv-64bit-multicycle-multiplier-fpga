@@ -1,0 +1,5 @@
+Time resolution is 1 ps
+Resultado y = 15
+Ciclos = 3
+OK: 3 * 5 = 15
+$finish called at time : 65 ns : File "E:/proyecto_arqui2/project_2/project_2.srcs/sim_1/new/tb_aluv64_seq.sv" Line 94

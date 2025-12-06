@@ -1,0 +1,1 @@
+--incr --debug "typical" --relax --mt "2" -L "xil_defaultlib" -L "xilinx_vip" -L "unisims_ver" -L "unimacro_ver" -L "secureip" -L "xpm" --snapshot "tb_aluv64_seq_behav" "xil_defaultlib.tb_aluv64_seq" "xil_defaultlib.glbl" -log "elaborate.log" 

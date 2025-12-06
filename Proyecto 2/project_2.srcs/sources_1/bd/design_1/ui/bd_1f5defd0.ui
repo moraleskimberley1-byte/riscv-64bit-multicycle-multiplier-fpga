@@ -1,0 +1,60 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"0.355047",
+   "Default View_TopLeft":"-530,0",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:21.0
+#  -string -flagsOSRD
+preplace portBus fan_en_b -pg 1 -lvl 6 -x 2240 -y 1170 -defaultsOSRD
+preplace inst axi_dma_0 -pg 1 -lvl 4 -x 1510 -y 850 -defaultsOSRD
+preplace inst axis_fifo_in_0 -pg 1 -lvl 5 -x 2060 -y 560 -defaultsOSRD
+preplace inst fifo_generator_0 -pg 1 -lvl 4 -x 1510 -y 170 -defaultsOSRD
+preplace inst fifo_generator_1 -pg 1 -lvl 4 -x 1510 -y 530 -defaultsOSRD
+preplace inst fifo_to_axis_0 -pg 1 -lvl 3 -x 1070 -y 630 -defaultsOSRD
+preplace inst myip_0 -pg 1 -lvl 3 -x 1070 -y 340 -defaultsOSRD
+preplace inst rst_ps8_0_99M -pg 1 -lvl 2 -x 540 -y 1300 -defaultsOSRD
+preplace inst smartconnect_0 -pg 1 -lvl 3 -x 1070 -y 850 -defaultsOSRD
+preplace inst system_ila_0 -pg 1 -lvl 5 -x 2060 -y 880 -defaultsOSRD
+preplace inst util_vector_logic_0 -pg 1 -lvl 3 -x 1070 -y 500 -defaultsOSRD
+preplace inst xlconcat_0 -pg 1 -lvl 1 -x 120 -y 1260 -defaultsOSRD
+preplace inst xlslice_0 -pg 1 -lvl 5 -x 2060 -y 1170 -defaultsOSRD
+preplace inst zynq_ultra_ps_e_0 -pg 1 -lvl 2 -x 540 -y 1080 -defaultsOSRD
+preplace netloc axi_dma_0_mm2s_introut 1 0 5 20 1180 NJ 1180 NJ 1180 NJ 1180 1720
+preplace netloc axi_dma_0_s2mm_introut 1 0 5 30 1190 NJ 1190 NJ 1190 NJ 1190 1700
+preplace netloc axis_fifo_in_0_data_out 1 3 3 1300 10 NJ 10 2210
+preplace netloc axis_fifo_in_0_fifo_wr 1 3 3 1310 20 NJ 20 2220
+preplace netloc data_count 1 4 1 1850 150n
+preplace netloc data_count_1 1 4 1 1730 510n
+preplace netloc fifo_generator_0_dout 1 2 3 910 230 1290 330 1890
+preplace netloc fifo_generator_0_empty 1 2 3 900 220 1280 320 1900
+preplace netloc fifo_generator_0_full 1 3 2 1320 340 1790
+preplace netloc fifo_generator_1_dout 1 2 3 890 720 1220 700 1740J
+preplace netloc fifo_generator_1_empty 1 2 3 920 440 1240 680 1760J
+preplace netloc fifo_generator_1_full 1 2 3 920 240 1230 380 1830J
+preplace netloc fifo_to_axis_0_fifo_rd 1 3 2 1310 690 1750J
+preplace netloc myip_0_data_out 1 3 2 1270 370 1870
+preplace netloc myip_0_rd 1 3 2 1300 350 1880
+preplace netloc myip_0_wr 1 3 2 1280 360 1860
+preplace netloc rd_rst_busy 1 4 1 1770 550n
+preplace netloc rd_rst_busy_1 1 4 1 1810 190n
+preplace netloc rst_ps8_0_99M_peripheral_aresetn 1 2 3 880 960 1310 980 1840
+preplace netloc util_vector_logic_0_Res 1 3 1 1260 260n
+preplace netloc wr_rst_busy 1 4 1 1780 530n
+preplace netloc wr_rst_busy_1 1 4 1 1820 170n
+preplace netloc xlconcat_0_dout 1 1 1 210 1110n
+preplace netloc xlslice_0_Dout 1 5 1 NJ 1170
+preplace netloc zynq_ultra_ps_e_0_emio_ttc0_wave_o 1 2 3 NJ 1060 NJ 1060 1760J
+preplace netloc zynq_ultra_ps_e_0_pl_clk0 1 1 4 220 970 860 950 1250 720 1910
+preplace netloc zynq_ultra_ps_e_0_pl_resetn0 1 1 2 230 1200 850
+preplace netloc axi_dma_0_M_AXIS_MM2S 1 4 1 1800 530n
+preplace netloc axi_dma_0_M_AXI_MM2S 1 2 3 890 730 NJ 730 1710
+preplace netloc axi_dma_0_M_AXI_S2MM 1 2 3 920 970 NJ 970 1710
+preplace netloc fifo_to_axis_0_m00_axis 1 3 2 1230 710 NJ
+preplace netloc smartconnect_0_M00_AXI 1 3 1 1320 800n
+preplace netloc smartconnect_0_M02_AXI 1 1 3 230 980 NJ 980 1220
+preplace netloc zynq_ultra_ps_e_0_M_AXI_HPM0_FPD 1 2 1 870 810n
+levelinfo -pg 1 0 120 540 1070 1510 2060 2240
+pagesize -pg 1 -db -bbox -sgen 0 0 2380 1400
+"
+}
+0
